@@ -106,7 +106,11 @@ function fe_space_φ(params)
   else
     dirichlet_tags = params[:bcs][:φ][:tags]
     φ_bc = params[:bcs][:φ][:values]
-    V_φ = TestFESpace(model,reffe_φ;conformity,constraint,dirichlet_tags)
+    if isempty(dirichlet_tags)
+      V_φ = TestFESpace(model,reffe_φ;conformity,constraint)
+    else
+      V_φ = TestFESpace(model,reffe_φ;conformity,constraint,dirichlet_tags)
+    end
     U_φ = _trial_fe_space(V_φ,φ_bc,params)
   end
 
