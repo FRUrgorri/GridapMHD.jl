@@ -121,9 +121,11 @@ function gmg_solver(::Val{:H1H1},::Val{:h1h1blocks},params)
     solver = CG_jacobi_solver(params)
   )
 
+  gmg_maxiter = params[:solver][:gmg_maxiter]
+
   return gmg_solver(
     trials, tests, jacs, restrictions, prolongations, smoothers;
-    name = "GMG H1-H1 u-block Solver", gmg_maxiter = 1, gmg_cycle_type = :f_cycle,
+    name = "GMG H1-H1 u-block Solver", gmg_maxiter = gmg_maxiter, gmg_cycle_type = :f_cycle,
   )
 end
 
@@ -197,9 +199,11 @@ function gmg_solver(::Val{:HDivH1},::Val{:h1h1blocks},params)
     solver = CG_jacobi_solver(params)
   )
 
+  gmg_maxiter = params[:solver][:gmg_maxiter]
+
   return gmg_solver(
     trials, tests, jacs, restrictions, prolongations, smoothers;
-    name = "GMG HDiv-H1 u-block Solver", gmg_maxiter = 1, gmg_cycle_type = :f_cycle,
+    name = "GMG HDiv-H1 u-block Solver", gmg_maxiter = gmg_maxiter, gmg_cycle_type = :f_cycle,
   )
 end
 
@@ -255,9 +259,11 @@ function gmg_solver(::Val{:HDivHDiv},::Val{:badia2024},params)
     solver = PETScLinearSolver(petsc_gmres_amg_setup)
   )
 
+  gmg_maxiter = params[:solver][:gmg_maxiter]
+
   return gmg_solver(
     trials, tests, jacs, restrictions, prolongations, smoothers;
-    name = "GMG HDiv-HDiv uj-block Solver", gmg_maxiter = 1
+    name = "GMG HDiv-HDiv uj-block Solver", gmg_maxiter = gmg_maxiter
   )
 end
 
@@ -348,9 +354,11 @@ function gmg_solver(::Val{:H1HDiv},::Val{:badia2024},params)
     solver = PETScLinearSolver(petsc_gmres_amg_setup)
   )
 
+  gmg_maxiter = params[:solver][:gmg_maxiter]
+
   return gmg_solver(
     trials, tests, jacs, restrictions, prolongations, smoothers;
-    name = "GMG H1-HDiv uj-block Solver", gmg_maxiter = 1, gmg_cycle_type = :f_cycle
+    name = "GMG H1-HDiv uj-block Solver", gmg_maxiter = gmg_maxiter, gmg_cycle_type = :f_cycle
   )
 end
 
