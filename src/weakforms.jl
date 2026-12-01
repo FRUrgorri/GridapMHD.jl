@@ -719,16 +719,16 @@ function res_φ_bcs(x,dy,φ0,n_Γ,dΓ)
 end
 
 function res_thin_wall(x,dy,τ,cw,jw,n_Γ,dΓ)
-  jn = dx[:j]⋅n_Γ # Normal component of j
+  jn = x[:j]⋅n_Γ # Normal component of j
   sn = dy[:j]⋅n_Γ # Normal component of s
-  ∇jnn = n_Γ⋅(dx[:∇j]⋅n_Γ) # Normal-Normal component of ∇j
+  ∇jnn = n_Γ⋅(x[:∇j]⋅n_Γ) # Normal-Normal component of ∇j
   return ∫(τ*sn*(jn - jw + cw*∇jnn))*dΓ
 end
 
 function jac_thin_wall(x,dx,dy,τ,cw,jw,n_Γ,dΓ)
-  jn = dx[:j]⋅n_Γ # Normal component of j
+  jn = x[:j]⋅n_Γ # Normal component of j
   sn = dy[:j]⋅n_Γ # Normal component of s
-  ∇jnn = n_Γ⋅(dx[:∇j]⋅n_Γ) # Normal-Normal component of ∇j
+  ∇jnn = n_Γ⋅(x[:∇j]⋅n_Γ) # Normal-Normal component of ∇j
   return ∫(τ*sn*(jn + cw*∇jnn))*dΓ
 end
 
